@@ -41,6 +41,8 @@ export default function Footer() {
       </div>
       <div className="border-t border-white/10 py-5 text-center text-xs text-white/60">
         © {new Date().getFullYear()} {site.fullName}. Seluruh foto adalah dokumentasi asli GKWT.
+        <span aria-hidden="true"> · </span>
+        <a href="https://gkwt-sumber-makmur.sanity.studio" target="_blank" rel="noreferrer" className="underline transition hover:text-white">Login admin</a>
       </div>
     </footer>
   )
