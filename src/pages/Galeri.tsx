@@ -3,14 +3,16 @@ import { Camera, Expand } from 'lucide-react'
 import PageHero from '../components/PageHero'
 import Photo from '../components/Photo'
 import Lightbox from '../components/Lightbox'
-import { gallery, galleryCategories } from '../data/gallery'
+import { galleryCategories } from '../data/gallery'
+import { useGallery } from '../lib/cms'
 import { useSeo } from '../hooks/useSeo'
 
 export default function Galeri() {
+  const { data: gallery, loading } = useGallery()
   useSeo('Galeri Kegiatan', 'Galeri foto asli KWT Sumber Lestari 1 (GKWT Sumber Makmur): urban farming, hidroponik, rumah bibit, bank sampah, dan kebun produktif.')
   const [cat, setCat] = useState<string>('Semua')
   const [open, setOpen] = useState<number | null>(null)
-  const items = useMemo(() => (cat === 'Semua' ? gallery : gallery.filter((g) => g.category === cat || g.also?.includes(cat as never))), [cat])
+  const items = useMemo(() => (cat === 'Semua' ? gallery : gallery.filter((g) => g.category === cat || g.also?.includes(cat as never))), [cat, gallery])
   const count = (c: string) => (c === 'Semua' ? gallery.length : gallery.filter((g) => g.category === c || g.also?.includes(c as never)).length)
 
   return (
@@ -27,11 +29,13 @@ export default function Galeri() {
             ))}
           </div>
 
-          {items.length === 0 ? (
+          {loading ? (
+            <p className="mt-12 text-center text-ink/70" role="status">Memuat foto…</p>
+          ) : items.length === 0 ? (
             <div className="mt-12 flex flex-col items-center rounded-3xl border border-dashed border-forest/25 bg-sage-light px-6 py-16 text-center">
               <Camera className="h-10 w-10 text-forest/60" aria-hidden="true" />
               <p className="mt-4 text-lg font-semibold text-forest">Foto kategori {cat} belum tersedia</p>
-              <p className="mt-1 text-sm text-ink/70">Foto akan ditambahkan setelah diterima dari pengurus.</p>
+              <p className="mt-1 text-sm text-ink/70">Foto akan ditambahkan lewat panel admin.</p>
             </div>
           ) : (
             <ul className="mt-10 columns-1 gap-4 sm:columns-2 lg:columns-3">

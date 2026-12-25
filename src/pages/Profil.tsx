@@ -7,10 +7,11 @@ import OrgChart from '../components/OrgChart'
 import SectionHeading from '../components/SectionHeading'
 import logo from '../assets/logo-gkwt.webp'
 import { photos } from '../data/images'
-import { site } from '../data/site'
+import { useSite } from '../lib/cms'
 import { useSeo } from '../hooks/useSeo'
 
 export default function Profil() {
+  const site = useSite()
   useSeo('Profil GKWT', 'Profil GKWT Sumber Makmur: tentang kami, visi dan misi, tujuan, peran dan kontribusi, serta identitas organisasi.')
   const identitas: [string, React.ReactNode][] = [
     ['Nama', site.fullName],

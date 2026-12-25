@@ -1,5 +1,6 @@
 import { BrowserRouter, MemoryRouter, Route, Routes } from 'react-router-dom'
 import Layout from './components/Layout'
+import { SiteProvider } from './lib/cms'
 import Home from './pages/Home'
 import Profil from './pages/Profil'
 import Program from './pages/Program'
@@ -14,6 +15,7 @@ const Router = import.meta.env.VITE_PREVIEW ? MemoryRouter : BrowserRouter
 export default function App() {
   return (
     <Router>
+      <SiteProvider>
       <Routes>
         <Route element={<Layout />}>
           <Route index element={<Home />} />
@@ -25,6 +27,7 @@ export default function App() {
           <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>
+      </SiteProvider>
     </Router>
   )
 }

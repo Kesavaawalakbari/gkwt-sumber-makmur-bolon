@@ -1,10 +1,8 @@
 import { ExternalLink, Mail, MapPin, MessageCircle, UserRound } from 'lucide-react'
 import PageHero from '../components/PageHero'
 import Placeholder from '../components/Placeholder'
-import { site } from '../data/site'
+import { useSite } from '../lib/cms'
 import { useSeo } from '../hooks/useSeo'
-
-const q = encodeURIComponent(site.mapsQuery)
 
 function Row({ icon: Icon, label, children }: { icon: typeof Mail; label: string; children: React.ReactNode }) {
   return (
@@ -16,6 +14,8 @@ function Row({ icon: Icon, label, children }: { icon: typeof Mail; label: string
 }
 
 export default function Kontak() {
+  const site = useSite()
+  const q = encodeURIComponent(site.mapsQuery)
   useSeo('Kontak', 'Hubungi GKWT Sumber Makmur di Desa Bolon, Colomadu, Karanganyar. Alamat sekretariat, kontak, dan lokasi di Google Maps.')
   return (
     <>

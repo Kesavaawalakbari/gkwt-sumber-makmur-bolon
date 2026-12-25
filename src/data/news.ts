@@ -1,3 +1,5 @@
+import type { Photo } from './images'
+
 // SEMUA ITEM DI BAWAH ADALAH CONTOH (placeholder). Ganti dengan kegiatan nyata dan hapus `placeholder: true`.
 export const newsCategories = ['Pelatihan', 'Panen', 'Lingkungan', 'Acara Warga'] as const
 export type NewsCategory = (typeof newsCategories)[number]
@@ -8,6 +10,7 @@ export interface NewsItem {
   title: string
   date: string // teks bebas, mis. "12 Mei 2026"
   summary: string
+  photo?: Photo | null
   placeholder?: boolean
 }
 

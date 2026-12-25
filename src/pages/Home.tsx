@@ -7,8 +7,7 @@ import ProgramCard from '../components/ProgramCard'
 import ProgramModal from '../components/ProgramModal'
 import { photos } from '../data/images'
 import { programs, type Program } from '../data/programs'
-import { gallery } from '../data/gallery'
-import { site } from '../data/site'
+import { useGallery, useSite } from '../lib/cms'
 import { useSeo } from '../hooks/useSeo'
 
 const pillars = [
@@ -20,6 +19,8 @@ const pillars = [
 
 export default function Home() {
   useSeo('Beranda', 'GKWT Sumber Makmur, Gabungan Kelompok Wanita Tani di Desa Bolon, Colomadu, Karanganyar. Urban farming, hidroponik, rumah bibit, dan bank sampah.')
+  const site = useSite()
+  const { data: gallery } = useGallery()
   const [active, setActive] = useState<Program | null>(null)
   const featured = [programs[1], programs[4], programs[5]]
 

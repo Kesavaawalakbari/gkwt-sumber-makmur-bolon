@@ -1,10 +1,12 @@
 import { Link } from 'react-router-dom'
 import { MapPin } from 'lucide-react'
 import logo from '../assets/logo-gkwt.webp'
-import { nav, site } from '../data/site'
+import { nav } from '../data/site'
+import { useSite } from '../lib/cms'
 import Placeholder from './Placeholder'
 
 export default function Footer() {
+  const site = useSite()
   return (
     <footer className="bg-forest-dark text-white/85">
       <div className="container-page grid gap-10 py-14 md:grid-cols-[1.4fr_1fr_1fr]">
