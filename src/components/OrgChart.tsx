@@ -1,15 +1,17 @@
 import { useState } from 'react'
-import { structures } from '../data/pengurus'
+import { useStructures } from '../lib/cms'
 
 export default function OrgChart() {
-  const [id, setId] = useState(structures[0].id)
-  const s = structures.find((x) => x.id === id)!
+  const { data: structures } = useStructures()
+  const [id, setId] = useState('')
+  const s = structures.find((x) => x.id === id) ?? structures[0]
+  if (!s) return null
   return (
     <div>
       <div role="group" aria-label="Pilih struktur" className="flex flex-wrap gap-2">
         {structures.map((x) => (
-          <button key={x.id} type="button" aria-pressed={id === x.id} onClick={() => setId(x.id)}
-            className={`rounded-full px-4 py-2 text-sm font-medium transition ${id === x.id ? 'bg-forest text-white' : 'bg-sage text-forest hover:bg-sage/70'}`}>{x.label}</button>
+          <button key={x.id} type="button" aria-pressed={s.id === x.id} onClick={() => setId(x.id)}
+            className={`rounded-full px-4 py-2 text-sm font-medium transition ${s.id === x.id ? 'bg-forest text-white' : 'bg-sage text-forest hover:bg-sage/70'}`}>{x.label}</button>
         ))}
       </div>
       <h3 className="mt-8 font-display text-xl font-semibold text-forest">{s.title}</h3>

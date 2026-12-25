@@ -10,7 +10,8 @@ export interface Program {
   position?: string // object-position CSS agar komposisi foto pas
   detail: string[]
   highlights: string[]
-  todo: string // informasi yang masih perlu dilengkapi pengurus
+  todo?: string // informasi yang masih perlu dilengkapi pengurus (kosong = tidak ditampilkan)
+  featured?: boolean // tampil di Beranda
 }
 
 export const programs: Program[] = [
@@ -30,6 +31,7 @@ export const programs: Program[] = [
   },
   {
     slug: 'hidroponik',
+    featured: true,
     title: 'Budidaya Sayuran Hidroponik',
     short: 'Selada hidroponik yang tumbuh bersih dalam instalasi pipa di bawah atap peneduh.',
     icon: 'leaf',
@@ -74,6 +76,7 @@ export const programs: Program[] = [
   },
   {
     slug: 'bank-sampah',
+    featured: true,
     title: 'Bank Sampah',
     short: 'Pengelolaan sampah terpilah di sekretariat, dari botol plastik hingga karung sampah.',
     icon: 'recycle',
@@ -88,6 +91,7 @@ export const programs: Program[] = [
   },
   {
     slug: 'kebun-kacang-panjang',
+    featured: true,
     title: 'Kebun Kacang Panjang',
     short: 'Barisan kacang panjang merambat pada ajir bambu, dengan pohon pepaya di tengah kebun.',
     icon: 'bean',

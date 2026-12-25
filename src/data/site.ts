@@ -12,6 +12,15 @@ export const site = {
   whatsapp: '', // format internasional tanpa +, contoh: 6281234567890
   email: '',
   instagram: '',
+  // ---- Isi halaman Profil (kosong = tampil sebagai penanda "belum diisi") ----
+  tahunBerdiri: '',
+  jumlahAnggota: '',
+  legalitas: '',
+  sejarah: '',
+  visi: '',
+  misi: '',
+  tujuan: '',
+  capaian: '',
 }
 
 export const nav = [

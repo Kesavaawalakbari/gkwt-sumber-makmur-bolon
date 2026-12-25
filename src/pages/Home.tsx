@@ -6,8 +6,8 @@ import SectionHeading from '../components/SectionHeading'
 import ProgramCard from '../components/ProgramCard'
 import ProgramModal from '../components/ProgramModal'
 import { photos } from '../data/images'
-import { programs, type Program } from '../data/programs'
-import { useGallery, useSite } from '../lib/cms'
+import type { Program } from '../data/programs'
+import { useGallery, usePrograms, useSite } from '../lib/cms'
 import { useSeo } from '../hooks/useSeo'
 
 const pillars = [
@@ -21,8 +21,10 @@ export default function Home() {
   useSeo('Beranda', 'GKWT Sumber Makmur, Gabungan Kelompok Wanita Tani di Desa Bolon, Colomadu, Karanganyar. Urban farming, hidroponik, rumah bibit, dan bank sampah.')
   const site = useSite()
   const { data: gallery } = useGallery()
+  const { data: programs } = usePrograms()
+  const marked = programs.filter((p) => p.featured)
+  const featured = (marked.length ? marked : programs).slice(0, 3)
   const [active, setActive] = useState<Program | null>(null)
-  const featured = [programs[1], programs[4], programs[5]]
 
   return (
     <>

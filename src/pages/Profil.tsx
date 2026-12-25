@@ -7,20 +7,27 @@ import OrgChart from '../components/OrgChart'
 import SectionHeading from '../components/SectionHeading'
 import logo from '../assets/logo-gkwt.webp'
 import { photos } from '../data/images'
-import { useSite } from '../lib/cms'
+import { useSite, useStructures } from '../lib/cms'
 import { useSeo } from '../hooks/useSeo'
+
+/** Teks dari panel admin; kosong = penanda "belum diisi". */
+function Filled({ value, empty }: { value: string; empty: string }) {
+  return value ? <p className="whitespace-pre-line leading-relaxed text-ink/80">{value}</p> : <Placeholder>{empty}</Placeholder>
+}
 
 export default function Profil() {
   const site = useSite()
+  const { data: structures } = useStructures()
+  const ketua = structures[0]?.levels.flat().find((r) => r.role === 'Ketua')?.names.join(', ')
   useSeo('Profil GKWT', 'Profil GKWT Sumber Makmur: tentang kami, visi dan misi, tujuan, peran dan kontribusi, serta identitas organisasi.')
   const identitas: [string, React.ReactNode][] = [
     ['Nama', site.fullName],
     ['Singkatan', 'GKWT Sumber Makmur'],
     ['Alamat sekretariat KWT Sumber Lestari 1', site.address],
-    ['Tahun berdiri', <Placeholder key="a">Belum diisi</Placeholder>],
-    ['Ketua', 'Mutmainah'],
-    ['Jumlah anggota', <Placeholder key="c">Belum diisi</Placeholder>],
-    ['Legalitas / SK', <Placeholder key="d">Belum diisi</Placeholder>],
+    ['Tahun berdiri', site.tahunBerdiri || <Placeholder key="a">Belum diisi</Placeholder>],
+    ['Ketua', ketua || <Placeholder key="b">Belum diisi</Placeholder>],
+    ['Jumlah anggota', site.jumlahAnggota || <Placeholder key="c">Belum diisi</Placeholder>],
+    ['Legalitas / SK', site.legalitas || <Placeholder key="d">Belum diisi</Placeholder>],
   ]
   return (
     <>
@@ -32,7 +39,7 @@ export default function Profil() {
             <SectionHeading eyebrow="Tentang kami" title="Bertani, menghijaukan, dan berdaya bersama" />
             <p className="mt-5 leading-relaxed text-ink/80">GKWT Sumber Makmur adalah gabungan kelompok wanita tani yang berkegiatan di bidang pertanian dan lingkungan: urban farming, sayuran hidroponik, kebun tanaman rambat, rumah bibit, dan Bank Sampah.</p>
             <p className="mt-4 leading-relaxed text-ink/80">Kami ingin menghadirkan lingkungan yang lebih hijau, sehat, dan produktif sambil memperkuat peran perempuan dalam masyarakat.</p>
-            <p className="mt-4"><Placeholder>Sejarah berdiri dan latar belakang resmi belum diberikan pengurus</Placeholder></p>
+            <div className="mt-4"><Filled value={site.sejarah} empty="Sejarah berdiri dan latar belakang resmi belum diberikan pengurus" /></div>
           </div>
           <Photo photo={photos.bankSampahMekanisme} className="aspect-[4/3] w-full rounded-3xl shadow-soft" sizes="(min-width:1024px) 520px, 100vw" />
         </div>
@@ -43,12 +50,12 @@ export default function Profil() {
           <div className="rounded-3xl bg-white p-8 shadow-soft">
             <Compass className="h-8 w-8 text-fresh-dark" aria-hidden="true" />
             <h2 className="mt-4 text-2xl font-semibold text-forest">Visi</h2>
-            <p className="mt-3"><Placeholder>Visi resmi GKWT belum diberikan</Placeholder></p>
+            <div className="mt-3"><Filled value={site.visi} empty="Visi resmi GKWT belum diberikan" /></div>
           </div>
           <div className="rounded-3xl bg-white p-8 shadow-soft">
             <Target className="h-8 w-8 text-fresh-dark" aria-hidden="true" />
             <h2 className="mt-4 text-2xl font-semibold text-forest">Misi</h2>
-            <p className="mt-3"><Placeholder>Misi resmi GKWT belum diberikan</Placeholder></p>
+            <div className="mt-3"><Filled value={site.misi} empty="Misi resmi GKWT belum diberikan" /></div>
           </div>
         </div>
       </section>
@@ -57,7 +64,7 @@ export default function Profil() {
         <div className="container-page grid gap-12 lg:grid-cols-2">
           <div>
             <SectionHeading eyebrow="Tujuan organisasi" title="Arah kegiatan kami" />
-            <p className="mt-4"><Placeholder>Tujuan resmi organisasi belum diberikan</Placeholder></p>
+            <div className="mt-4"><Filled value={site.tujuan} empty="Tujuan resmi organisasi belum diberikan" /></div>
             <p className="mt-4 text-sm text-ink/65">Berdasarkan kegiatan yang tampak, fokus GKWT meliputi pertanian perkotaan, kelestarian lingkungan, dan pemberdayaan perempuan.</p>
           </div>
           <div id="peran">
@@ -67,7 +74,7 @@ export default function Profil() {
               <li className="border-l-2 border-fresh pl-4">Mengelola Bank Sampah di sekretariat.</li>
               <li className="border-l-2 border-fresh pl-4">Menyemai bibit lewat rumah bibit.</li>
             </ul>
-            <p className="mt-4"><Placeholder>Capaian dan kontribusi resmi menunggu data pengurus</Placeholder></p>
+            <div className="mt-4"><Filled value={site.capaian} empty="Capaian dan kontribusi resmi menunggu data pengurus" /></div>
           </div>
         </div>
       </section>

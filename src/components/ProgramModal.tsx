@@ -47,10 +47,12 @@ export default function ProgramModal({ program, onClose }: { program: Program; o
           <ul className="mt-5 flex flex-wrap gap-2">
             {program.highlights.map((h) => <li key={h} className="rounded-full bg-sage px-3.5 py-1.5 text-sm font-medium text-forest">{h}</li>)}
           </ul>
-          <div className="mt-6 rounded-2xl border border-dashed border-amber-600/40 bg-amber-50 p-4 text-sm text-amber-900">
-            <Placeholder>Perlu dilengkapi pengurus</Placeholder>
-            <p className="mt-2">{program.todo}</p>
-          </div>
+          {program.todo && (
+            <div className="mt-6 rounded-2xl border border-dashed border-amber-600/40 bg-amber-50 p-4 text-sm text-amber-900">
+              <Placeholder>Perlu dilengkapi pengurus</Placeholder>
+              <p className="mt-2">{program.todo}</p>
+            </div>
+          )}
           <div className="mt-7 flex flex-wrap gap-3">
             <Link to="/galeri" className="btn btn-primary">Lihat galeri</Link>
             <button type="button" onClick={onClose} className="btn btn-outline">Tutup</button>
